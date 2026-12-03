@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 AnErrupTion -->
+<component type="console-application">
+    <id>com.geekbench.Geekbench7</id>
+    <name>Geekbench 7</name>
+    <summary>Complete system benchmark</summary>
+    <developer id="com.geekbench">
+        <name>Primate Labs Inc.</name>
+    </developer>
+    <url type="homepage">https://www.geekbench.com</url>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>LicenseRef-proprietary</project_license>
+    <description>
+        <p>
+        Geekbench 7 is a cross-platform benchmark that measures your system's performance with the press of a button.
+        How will your mobile device or desktop computer perform when push comes to crunch? How will it compare to the newest devices on the market?
+        Find out today with Geekbench 7.
+        </p>
+        <p>
+        Needs to be run from the command line.
+        </p>
+    </description>
+    <icon type="stock">com.geekbench.Geekbench7</icon>
+    <content_rating type="oars-1.1" />
+    <screenshots>
+        <screenshot type="default">
+            <caption>Running the default CPU benchmark</caption>
+            <image type="source">https://raw.githubusercontent.com/AnErrupTion/flathub/b91ca768f6df407a816772b20776824e55036819/screenshot1.png</image>
+        </screenshot>
+        <screenshot>
+            <caption>Running the Vulkan GPU benchmark</caption>
+            <image type="source">https://raw.githubusercontent.com/AnErrupTion/flathub/b91ca768f6df407a816772b20776824e55036819/screenshot2.png</image>
+        </screenshot>
+    </screenshots>
+    <releases>
+        <release version="7.1.0" date="2026-09-22">
+            <url type="details">https://www.geekbench.com/blog/2026/09/geekbench-71</url>
+            <description>
+                <p>Geekbench 7.1 comes with the following changes on Linux:</p>
+                <ul>
+                    <li>CUDA support</li>
+                    <li>TensorRT for RTX 1.6</li>
+                    <li>Vulkan cooperative matrix optimizer. This improves benchmark performance on supported GPUs</li>
+                    <li>Improved compatibility with Geekbench 6</li>
+                </ul>
+            </description>
+        </release>
+        <release version="7.0.0" date="2026-07-23">
+            <url type="details">https://www.geekbench.com/blog/2026/07/geekbench-7</url>
+            <description>
+                <p>Initial release</p>
+            </description>
+        </release>
+    </releases>
+    <provides>
+        <binary>geekbench7</binary>
+    </provides>
+    <categories>
+        <category>System</category>
+    </categories>
+    <keywords>
+        <keyword>benchmark</keyword>
+        <keyword>cpu</keyword>
+        <keyword>gpu</keyword>
+        <keyword>compute</keyword>
+        <keyword>vulkan</keyword>
+        <keyword>opencl</keyword>
+        <keyword>cuda</keyword>
+    </keywords>
+</component>

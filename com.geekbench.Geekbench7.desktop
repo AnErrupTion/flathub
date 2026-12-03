@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Geekbench 7
+Exec=geekbench7
+Type=Application
+Icon=com.geekbench.Geekbench7
+Terminal=true

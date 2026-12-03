@@ -1,0 +1,52 @@
+app-id: com.geekbench.Geekbench7
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+separate-locales: false
+command: geekbench7
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  - --share=network
+
+modules:
+  - name: geekbench
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh ${FLATPAK_DEST}/bin/apply_extra
+      - install -Dm755 geekbench7.sh ${FLATPAK_DEST}/bin/geekbench7
+      - install -Dm644 app-icon.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 com.geekbench.Geekbench7.appdata.xml ${FLATPAK_DEST}/share/appdata/${FLATPAK_ID}.appdata.xml
+      - install -Dm644 com.geekbench.Geekbench7.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
+    sources:
+      - type: script
+        commands:
+          - exec /app/extra/geekbench7/geekbench7 "$@"
+        dest-filename: geekbench7.sh
+      - type: file
+        path: app-icon.svg
+      - type: file
+        path: com.geekbench.Geekbench7.appdata.xml
+      - type: file
+        path: com.geekbench.Geekbench7.desktop
+      - type: extra-data
+        url: https://cdn.geekbench.com/Geekbench-7.1.0-Linux.tar.gz
+        sha256: 411b72a9c851b69e6f91d390649d419e2e625f475e3983880169651ca27a8672
+        size: 484515924
+        filename: Geekbench-Linux.tar.gz
+        only-arches: [x86_64]
+      - type: extra-data
+        url: https://cdn.geekbench.com/Geekbench-7.1.0-LinuxARMPreview.tar.gz
+        sha256: bb6abc61a68a9b33fecf1f3c0b800050dd76e93666a13eaabfa52cbd26ad3319
+        size: 419635785
+        filename: Geekbench-Linux.tar.gz
+        only-arches: [aarch64]
+      # An "apply_extra" script gets automatically executed after "extra-data" are downloaded
+      # during installation. CWD is at /app/extra/.
+      - type: script
+        commands:
+          - mkdir geekbench7/
+          - tar -xzf Geekbench-Linux.tar.gz --directory=geekbench7/ --strip-components=1
+          - rm Geekbench-Linux.tar.gz
+        dest-filename: apply_extra.sh
